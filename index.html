@@ -20,8 +20,10 @@
         }
 
         .centered-image {
+            /* Свойства для идеального круга и пропорций */
+            aspect-ratio: 1 / 1;
             width: 80vw;
-            height: 80vh;
+            height: auto; /* Высота подстроится сама благодаря aspect-ratio */
             max-width: 600px;
             max-height: 600px;
             
@@ -29,9 +31,9 @@
             background-image: url('https://static01.nyt.com/images/2025/08/19/arts/18cul-southpark-notebook-hj/18cul-southpark-notebook-hj-mediumSquareAt3X.jpg'); 
             background-position: center;
             background-repeat: no-repeat;
-            background-size: cover; /* Для масок лучше использовать cover, чтобы заполнить весь блок */
+            background-size: cover;
 
-            /* Наложение маски (PNG с прозрачностью или SVG) */
+            /* Наложение маски */
             -webkit-mask-image: url('circle.png');
             mask-image: url('circle.png');
             
@@ -42,6 +44,22 @@
             mask-repeat: no-repeat;
             -webkit-mask-size: cover;
             mask-size: cover;
+
+            /* ПОДКЛЮЧЕНИЕ АНИМАЦИИ */
+            animation-name: spin;             /* Имя анимации */
+            animation-duration: 4s;           /* Время одного оборота (как в вашем примере) */
+            animation-timing-function: linear; /* Равномерная скорость вращения, без рывков */
+            animation-iteration-count: infinite; /* Бесконечное кружение */
+        }
+
+        /* ОПИСАНИЕ АНИМАЦИИ: поворот от 0 до 360 градусов */
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
         }
     </style>
 </head>
